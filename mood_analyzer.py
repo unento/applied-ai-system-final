@@ -8,11 +8,40 @@ This class starts with very simple logic:
   - Compute a numeric score
   - Convert that score into a mood label
 """
-
+import re
 from typing import List, Dict, Tuple, Optional
 
-from dataset import POSITIVE_WORDS, NEGATIVE_WORDS
+from dataset import POSITIVE_WORDS, NEGATIVE_WORDS, SIGNAL_WEIGHTS, MIXED_SIGNALS
 
+TOKEN_PATTERN = re.compile(
+    r"[:;=]-?[)(dp/|\\]"                       # emoticons: :)  :(  ;)  :-d  :p  :/
+    r"|[\U0001F300-\U0001FAFF\u2600-\u27BF]"   # one emoji per token
+    r"|[a-z0-9]+(?:'[a-z]+)?"                  # words, keeping contractions (can't, i'm)
+)
+
+NEGATIONS = {
+    "not", "no", "never", "nothing",
+    "isn't", "wasn't", "aren't", "weren't", "ain't",
+    "don't", "doesn't", "didn't", "can't", "won't",
+    "wouldn't", "couldn't", "shouldn't", "haven't", "hasn't",
+    # Same words typed without the apostrophe, which is common in texting.
+    # Without these, "it isnt good" scored as positive.
+    "isnt", "wasnt", "arent", "werent", "aint",
+    "dont", "doesnt", "didnt", "cant", "wont",
+    "wouldnt", "couldnt", "shouldnt", "havent", "hasnt",
+}
+NEGATION_WINDOW = 3  # a negation can reach up to 3 tokens ahead
+
+# Words that join two opposing feelings: "tired BUT hopeful".
+CONTRAST_WORDS = {"but", "though", "although", "yet"}
+
+# Multi-word slang/idioms joined into one token before tokenizing, so the
+# negation logic doesn't misread them ("no" in "no cap", "can't" in "can't wait").
+PHRASES = {
+    "no cap": "nocap",
+    "can't wait": "cantwait",
+    "cant wait": "cantwait",
+}
 
 class MoodAnalyzer:
     """
@@ -23,14 +52,18 @@ class MoodAnalyzer:
         self,
         positive_words: Optional[List[str]] = None,
         negative_words: Optional[List[str]] = None,
+        signal_weights: Optional[Dict[str, int]] = None,
     ) -> None:
         # Use the default lists from dataset.py if none are provided.
         positive_words = positive_words if positive_words is not None else POSITIVE_WORDS
         negative_words = negative_words if negative_words is not None else NEGATIVE_WORDS
+        signal_weights = signal_weights if signal_weights is not None else SIGNAL_WEIGHTS
 
         # Store as sets for faster lookup.
         self.positive_words = set(w.lower() for w in positive_words)
         self.negative_words = set(w.lower() for w in negative_words)
+        self.signal_weights = {k.lower(): v for k, v in signal_weights.items()}
+        self.mixed_signals = set(MIXED_SIGNALS)
 
     # ---------------------------------------------------------------------
     # Preprocessing
@@ -53,13 +86,74 @@ class MoodAnalyzer:
           - Normalize repeated characters ("soooo" -> "soo")
         """
         cleaned = text.strip().lower()
-        tokens = cleaned.split()
-
-        return tokens
+        cleaned = cleaned.replace("\u2019", "'")              # curly apostrophe -> straight
+        cleaned = re.sub(r"([a-z])\1{2,}", r"\1\1", cleaned)  # soooo -> soo
+        for phrase, joined in PHRASES.items():
+            cleaned = re.sub(rf"\b{re.escape(phrase)}\b", joined, cleaned)
+        return TOKEN_PATTERN.findall(cleaned)
 
     # ---------------------------------------------------------------------
     # Scoring logic
     # ---------------------------------------------------------------------
+
+    def _analyze(self, tokens: List[str]) -> Tuple[int, int, List[str], List[str]]:
+        """
+        Shared scoring logic used by score_text, predict_label, and explain.
+
+        Returns (positive_total, negative_total, positive_hits, negative_hits).
+        negative_total is zero or below. Keeping the two sides separate is what
+        lets predict_label tell "mixed" (both sides) apart from "neutral" (neither).
+        """
+        positive_total = 0
+        negative_total = 0
+        positive_hits: List[str] = []
+        negative_hits: List[str] = []
+        negate_left = 0  # tokens left that the current negation still applies to
+        negator = ""     # the negation word, so explain() can show "not bad"
+
+        for token in tokens:
+            if token in NEGATIONS:
+                negate_left = NEGATION_WINDOW
+                negator = token
+                continue
+
+            # Bittersweet emojis like 🥲 count on both sides.
+            if token in self.mixed_signals:
+                positive_total += 1
+                negative_total -= 1
+                positive_hits.append(token)
+                negative_hits.append(token)
+                negate_left = max(negate_left - 1, 0)
+                continue
+
+            # Weighted emojis/slang first, then the plain word lists.
+            if token in self.signal_weights:
+                value = self.signal_weights[token]
+            elif token in self.positive_words:
+                value = 1
+            elif token in self.negative_words:
+                value = -1
+            else:
+                value = 0
+
+            hit = token
+            # Only words get negated. Emojis/emoticons state the writer's mood
+            # directly, so in "nothing to do 😢" the 😢 should stay negative.
+            if value != 0 and negate_left > 0 and token[0].isalnum():
+                value = -value
+                hit = f"{negator} {token}"
+                negate_left = 0  # one negation flips only one sentiment word
+
+            if value > 0:
+                positive_total += value
+                positive_hits.append(hit)
+            elif value < 0:
+                negative_total += value
+                negative_hits.append(hit)
+
+            negate_left = max(negate_left - 1, 0)
+
+        return positive_total, negative_total, positive_hits, negative_hits
 
     def score_text(self, text: str) -> int:
         """
@@ -68,22 +162,13 @@ class MoodAnalyzer:
         Positive words increase the score.
         Negative words decrease the score.
 
-        TODO: You must choose AT LEAST ONE modeling improvement to implement.
-        For example:
-          - Handle simple negation such as "not happy" or "not bad"
-          - Count how many times each word appears instead of just presence
-          - Give some words higher weights than others (for example "hate" < "annoyed")
-          - Treat emojis or slang (":)", "lol", "💀") as strong signals
+        Modeling improvements implemented (see _analyze):
+          - Negation: "not happy" counts as negative, "not bad" as positive
+          - Weighted emojis, emoticons, and slang (SIGNAL_WEIGHTS in dataset.py)
+          - Bittersweet emojis count on both sides (MIXED_SIGNALS in dataset.py)
         """
-        # TODO: Implement this method.
-        #   1. Call self.preprocess(text) to get tokens.
-        #   2. Loop over the tokens.
-        #   3. Increase the score for positive words, decrease for negative words.
-        #   4. Return the total score.
-        #
-        # Hint: if you implement negation, you may want to look at pairs of tokens,
-        # like ("not", "happy") or ("never", "fun").
-        pass
+        positive_total, negative_total, _, _ = self._analyze(self.preprocess(text))
+        return positive_total + negative_total
 
     # ---------------------------------------------------------------------
     # Label prediction
@@ -98,19 +183,25 @@ class MoodAnalyzer:
           - score < 0  -> "negative"
           - score == 0 -> "neutral"
 
-        TODO: You can adjust this mapping if it makes sense for your model.
-        For example:
-          - Use different thresholds (for example score >= 2 to be "positive")
-          - Add a "mixed" label for scores close to zero
-        Just remember that whatever labels you return should match the labels
-        you use in TRUE_LABELS in dataset.py if you care about accuracy.
+        Added rule, checked first:
+          - positive AND negative evidence, joined by a contrast word
+            ("tired but hopeful") -> "mixed"
+        The contrast word is required so that posts where one side clearly
+        wins (sarcasm like "love ... traffic 🙄") keep their dominant label.
         """
-        # TODO: Implement this method.
-        #   1. Call self.score_text(text) to get the numeric score.
-        #   2. Return "positive" if the score is above 0.
-        #   3. Return "negative" if the score is below 0.
-        #   4. Return "neutral" otherwise.
-        pass
+        tokens = self.preprocess(text)
+        positive_total, negative_total, _, _ = self._analyze(tokens)
+
+        has_contrast = any(t in CONTRAST_WORDS for t in tokens)
+        if positive_total > 0 and negative_total < 0 and has_contrast:
+            return "mixed"
+
+        score = positive_total + negative_total
+        if score > 0:
+            return "positive"
+        if score < 0:
+            return "negative"
+        return "neutral"
 
     # ---------------------------------------------------------------------
     # Explanations (optional but recommended)
@@ -129,22 +220,13 @@ class MoodAnalyzer:
         Example explanation (your exact wording can be different):
           'Score = 2 (positive words: ["love", "great"]; negative words: [])'
 
-        The current implementation is a placeholder so the code runs even
-        before you implement it.
+        Uses the same _analyze helper as score_text, so the explanation
+        always agrees with the score.
         """
-        tokens = self.preprocess(text)
-
-        positive_hits: List[str] = []
-        negative_hits: List[str] = []
-        score = 0
-
-        for token in tokens:
-            if token in self.positive_words:
-                positive_hits.append(token)
-                score += 1
-            if token in self.negative_words:
-                negative_hits.append(token)
-                score -= 1
+        positive_total, negative_total, positive_hits, negative_hits = self._analyze(
+            self.preprocess(text)
+        )
+        score = positive_total + negative_total
 
         return (
             f"Score = {score} "
