@@ -2,3 +2,6 @@ scikit-learn
 matplotlib
 ipykernel
 pytest
+streamlit
+anthropic
+python-dotenv

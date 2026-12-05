@@ -1,0 +1,457 @@
+{
+ "00662278037f48ebf6ef800b": {
+  "label": "negative",
+  "reason": "The eye-roll emoji and sarcastic phrasing signal that the writer is annoyed by being stuck in traffic.",
+  "text": "I absolutely love getting stuck in traffic 🙄"
+ },
+ "0848e9acf4432947983166d5": {
+  "label": "neutral",
+  "reason": "The writer's shrug and 'whatever' signal indifference, with no clear good or bad feeling expressed.",
+  "text": "idk, it was whatever"
+ },
+ "0ade2d73ca7cee4f78ede738": {
+  "label": "negative",
+  "reason": "A shattered phone is an unwelcome incident, and the post reads as a complaint with no positive feeling expressed.",
+  "text": "My phone screen shattered this morning"
+ },
+ "11a3c05ebb153a1c97080e94": {
+  "label": "positive",
+  "reason": "The writer is excited and happy about getting a job, shown by the exclamation marks and emoji.",
+  "text": "Got the job!!! 😭😭"
+ },
+ "1306f8bafb3f4d3dfc95f5cb": {
+  "label": "positive",
+  "reason": "The writer expresses excitement about the upcoming weekend, which is a clearly good feeling.",
+  "text": "So excited for the weekend"
+ },
+ "13c4e91f4b2dd73dad63acb1": {
+  "label": "negative",
+  "reason": "The sarcastic 'great job' is mocking frustration at the printer breaking again, so the real mood is annoyance.",
+  "text": "Wow, great job breaking the printer again"
+ },
+ "164e70b7c3654b82f21fd893": {
+  "label": "neutral",
+  "reason": "The post simply reports arriving home from work with no emotional tone expressed.",
+  "text": "Just got home from work"
+ },
+ "1bf17519109347fd7c69c0a5": {
+  "label": "neutral",
+  "reason": "The post simply states a schedule change with no emotional tone expressed.",
+  "text": "The meeting moved to 3pm"
+ },
+ "1dedcf7c8e2125b9a6a31bfd": {
+  "label": "positive",
+  "reason": "The writer praises the dinner as delicious, which shows a clearly good feeling.",
+  "text": "Dinner tonight was delicious"
+ },
+ "1df11823942b8a61efc59799": {
+  "label": "positive",
+  "reason": "The writer enthusiastically praises the pizza as excellent, with slang and a fire emoji signaling clear enjoyment.",
+  "text": "this pizza is bussin fr 🔥"
+ },
+ "241ce0d41f0b6d173f3a895a": {
+  "label": "negative",
+  "reason": "The writer reports failing a driving test again, which expresses disappointment and frustration with no positive feeling.",
+  "text": "I failed my driving test again"
+ },
+ "26a3721fe322932aaeb9ee8e": {
+  "label": "positive",
+  "reason": "The writer expresses clear fondness with \"I love it\" and nothing negative offsets it.",
+  "text": "I love it"
+ },
+ "2811d3879d882290da2a8b9c": {
+  "label": "positive",
+  "reason": "The writer enthusiastically praises the playlist as a vibe, with a fire emoji signaling approval.",
+  "text": "no cap this playlist is a vibe 🔥"
+ },
+ "290ca4ac376a0138fa260a8a": {
+  "label": "negative",
+  "reason": "The writer expresses sadness with a sad emoticon and no offsetting positive feeling.",
+  "text": "Feeling sad that summer is over :("
+ },
+ "386c0be4b13c072866ede10b": {
+  "label": "negative",
+  "reason": "The writer explicitly expresses hatred and frustration about waiting in line at the DMV.",
+  "text": "Ugh, I hate waiting in line at the DMV"
+ },
+ "394109d8ad4575726c49ebde": {
+  "label": "mixed",
+  "reason": "The writer feels both excitement about the trip and stress about packing.",
+  "text": "Excited for the trip but stressed about packing"
+ },
+ "3c9b6701e01bddc9abca04b2": {
+  "label": "mixed",
+  "reason": "The writer feels tired, which is negative, but also hopeful, which is positive.",
+  "text": "Feeling tired but kind of hopeful"
+ },
+ "3ec7c99d565bf9a9844ab397": {
+  "label": "positive",
+  "reason": "\"Not bad at all, honestly\" is a mild but genuine approval, meaning the writer feels good about something.",
+  "text": "Not bad at all, honestly"
+ },
+ "428cd3b258e1ab3317c8e6cb": {
+  "label": "neutral",
+  "reason": "The single word 'k.' conveys no clear positive or negative feeling.",
+  "text": "k."
+ },
+ "42923f999997c342dc96c6e0": {
+  "label": "negative",
+  "reason": "The writer says the movie is mediocre and gives a thumbs-down, showing dissatisfaction.",
+  "text": "mid movie tbh 👎"
+ },
+ "4a68a3258a297226139aa97e": {
+  "label": "negative",
+  "reason": "The writer expresses clear frustration and dislike about waiting in line at the DMV.",
+  "text": "Ugh, I hate waiting in line at the DMV"
+ },
+ "4e95041fadce15110f03f2d9": {
+  "label": "positive",
+  "reason": "The writer clearly expresses enthusiasm and delight about the new album.",
+  "text": "The new album is awesome 😍"
+ },
+ "55323059d40af1bcb771727b": {
+  "label": "positive",
+  "reason": "The writer enthusiastically praises the playlist as a vibe with a fire emoji, expressing clear approval.",
+  "text": "no cap this playlist is a vibe 🔥"
+ },
+ "56003d5ae1a2f0f727313859": {
+  "label": "mixed",
+  "reason": "The writer praises the food as great but clearly criticizes the service as terrible, expressing both good and bad feelings.",
+  "text": "The food was great but the service was terrible"
+ },
+ "571786bf0e10b35ae6a8ff5e": {
+  "label": "neutral",
+  "reason": "The post simply states a routine fact with no clear emotion attached.",
+  "text": "Just got home from work"
+ },
+ "58622f7ef7b70fc1d7ef7802": {
+  "label": "positive",
+  "reason": "The writer expresses pride over their dog learning a new trick, which is a clearly good feeling.",
+  "text": "My dog learned a new trick today and I'm so proud"
+ },
+ "58a342a7a83274109a1017c5": {
+  "label": "negative",
+  "reason": "Two crying emojis clearly express sadness with no positive feeling present.",
+  "text": "😢😢"
+ },
+ "58df9d5967dada2fb7b393d4": {
+  "label": "negative",
+  "reason": "The sarcastic 'absolutely love' and the eye-roll emoji signal frustration about being stuck in traffic.",
+  "text": "I absolutely love getting stuck in traffic 🙄"
+ },
+ "5af32ec295e0cefd14c8723f": {
+  "label": "neutral",
+  "reason": "The single flat word \"k.\" expresses no clear positive or negative feeling.",
+  "text": "k."
+ },
+ "5c52be7a7b57219618e29072": {
+  "label": "mixed",
+  "reason": "The writer clearly expresses both stress (negative) and pride (positive) at the same time.",
+  "text": "Lowkey stressed but kind of proud of myself"
+ },
+ "6211fdb97b227d1b4f456769": {
+  "label": "negative",
+  "reason": "The sarcastic \"great job\" is actually a complaint about the printer breaking again, so the writer is frustrated.",
+  "text": "Wow, great job breaking the printer again"
+ },
+ "621a565cac3c4ac12a4f950a": {
+  "label": "positive",
+  "reason": "The writer directly expresses strong fondness for the class with no negative undertone.",
+  "text": "I love this class so much"
+ },
+ "6460bdcf895e133bc1cf866b": {
+  "label": "negative",
+  "reason": "The writer complains about Mondays with a skull emoji, signaling dislike or exhaustion.",
+  "text": "ugh mondays 💀"
+ },
+ "6801e0b37d41aa7db213903b": {
+  "label": "positive",
+  "reason": "The writer expresses clear anticipation and excitement about the upcoming weekend.",
+  "text": "So excited for the weekend"
+ },
+ "71ff3e6cc65ce9d2ed46dea9": {
+  "label": "negative",
+  "reason": "The sarcastic \"oh wonderful\" paired with the eye-roll emoji shows the writer is annoyed that rain ruined their day off.",
+  "text": "Oh wonderful, it's raining on my day off 🙄"
+ },
+ "735ab94ea1c3a3ce5e8b06c5": {
+  "label": "positive",
+  "reason": "The writer enthusiastically calls it the best birthday ever, with a celebratory emoji and no conflicting negative feeling.",
+  "text": "Highkey the best birthday I've ever had 🥳"
+ },
+ "76e54e1383faeb74353b651a": {
+  "label": "negative",
+  "reason": "The writer complains about Mondays and uses a skull emoji, signaling a bad mood.",
+  "text": "ugh mondays 💀"
+ },
+ "77146f628bdb9de51a8c3d79": {
+  "label": "positive",
+  "reason": "The writer calls the new album awesome and adds a heart-eyes emoji, clearly expressing enthusiasm.",
+  "text": "The new album is awesome 😍"
+ },
+ "78de1850e704ef2945a46b9c": {
+  "label": "negative",
+  "reason": "The sarcastic 'oh wonderful' and eye-roll emoji show the writer is annoyed that rain ruined their day off.",
+  "text": "Oh wonderful, it's raining on my day off 🙄"
+ },
+ "79dd99d19e98b8d7ed466e19": {
+  "label": "neutral",
+  "reason": "The post simply describes an activity with no clear positive or negative feeling expressed.",
+  "text": "Reading a book on the couch"
+ },
+ "7b9e8cfaa09579182ce946e9": {
+  "label": "mixed",
+  "reason": "The post pairs 'great' with 'terrible', so it conveys both a positive and a negative feeling without a clear lean either way.",
+  "text": "great but terrible"
+ },
+ "7dc2163f223638ca29c4264a": {
+  "label": "neutral",
+  "reason": "The post simply describes an activity without expressing any clear positive or negative feeling.",
+  "text": "Reading a book on the couch"
+ },
+ "8274c591a027b9e8ac271a72": {
+  "label": "positive",
+  "reason": "The writer announces a promotion with exclamation marks, clearly expressing happiness about good news.",
+  "text": "Just got promoted at work!!"
+ },
+ "82a0c9e7d6658ceef4826a78": {
+  "label": "negative",
+  "reason": "The writer is disappointed about failing a driving test for the second time, with no positive feeling expressed.",
+  "text": "I failed my driving test again"
+ },
+ "848bdb5ef77c74e99977211b": {
+  "label": "positive",
+  "reason": "The writer describes an amazing time with family, expressing clearly good feelings with no negative undertone.",
+  "text": "Had an amazing time at the beach with my family"
+ },
+ "86121236ed359a5cc25f2092": {
+  "label": "positive",
+  "reason": "The writer is eagerly anticipating a long rest, which reads as genuine excitement rather than sarcasm.",
+  "text": "Can't wait to sleep for 14 hours this weekend"
+ },
+ "86c794a09ea8da179153ef6c": {
+  "label": "positive",
+  "reason": "The writer laughs and calls something hilarious, which signals amusement and good feeling.",
+  "text": "lol that was hilarious 😂"
+ },
+ "8822d9a266023d55c38711af": {
+  "label": "negative",
+  "reason": "\"This is fine\" on its own is usually sarcastic or resigned, downplaying a bad situation, so the writer most likely feels bad.",
+  "text": "This is fine"
+ },
+ "8b3dfb8a80ce5e696c2d0165": {
+  "label": "negative",
+  "reason": "The writer directly expresses anger about traffic, a clearly negative feeling with no positive counterpart.",
+  "text": "This traffic is making me so angry"
+ },
+ "8b5f79250607e2600be91868": {
+  "label": "positive",
+  "reason": "The writer announces getting a job with excited exclamation points, and the crying emoji most likely signals happy tears rather than distress.",
+  "text": "Got the job!!! 😭😭"
+ },
+ "8b72f5d39127711af3b428f3": {
+  "label": "positive",
+  "reason": "The writer announces a promotion with excited punctuation, clearly conveying good feelings.",
+  "text": "Just got promoted at work!!"
+ },
+ "926c776d40ebd96c879dd7e5": {
+  "label": "positive",
+  "reason": "The writer expresses pride in their dog's new trick, a clearly good feeling with no negative undertone.",
+  "text": "My dog learned a new trick today and I'm so proud"
+ },
+ "93091d1f8b6a5d5dadd9f810": {
+  "label": "positive",
+  "reason": "The writer finds something funny and is clearly amused, which reads as a good feeling.",
+  "text": "lol that was hilarious 😂"
+ },
+ "9487a9045b6d86377e10c99a": {
+  "label": "negative",
+  "reason": "The writer directly expresses anger about traffic, a clearly unpleasant feeling with no positive counterpart.",
+  "text": "This traffic is making me so angry"
+ },
+ "94ec7b3e040d1b138ef26acc": {
+  "label": "mixed",
+  "reason": "The writer feels tired (negative) but also hopeful (positive), so both feelings are clearly present.",
+  "text": "Feeling tired but kind of hopeful"
+ },
+ "97ec6ba055642e03f5104ea8": {
+  "label": "positive",
+  "reason": "The writer says it was the best birthday they've ever had and uses a celebratory emoji, showing clear happiness.",
+  "text": "Highkey the best birthday I've ever had 🥳"
+ },
+ "9873091cc0e3f1163eb6f98d": {
+  "label": "positive",
+  "reason": "\"Bussin fr\" with a fire emoji expresses clear enthusiasm about the pizza.",
+  "text": "this pizza is bussin fr 🔥"
+ },
+ "990709f18e0fddc47110af42": {
+  "label": "negative",
+  "reason": "The writer expresses sadness that summer has ended, with a sad-face emoticon confirming the bad feeling.",
+  "text": "Feeling sad that summer is over :("
+ },
+ "9cc49f16c7e0e0312f10c7f8": {
+  "label": "positive",
+  "reason": "The writer describes dinner as delicious, expressing a clearly good feeling with no negative tone.",
+  "text": "Dinner tonight was delicious"
+ },
+ "9cd61755e90402cb34504d21": {
+  "label": "positive",
+  "reason": "The phrase \"not bad at all, honestly\" conveys a mildly favorable, content feeling rather than neutrality or dissatisfaction.",
+  "text": "Not bad at all, honestly"
+ },
+ "9d8efbe50ceedd2e7c432141": {
+  "label": "negative",
+  "reason": "The writer is disappointed that no one attended their party, as shown by the sad emoticon.",
+  "text": "Nobody showed up to my party :("
+ },
+ "9edac85d6248aed042b427ee": {
+  "label": "neutral",
+  "reason": "The writer shows no clear positive or negative feeling, just a shrug about how it went.",
+  "text": "idk, it was whatever"
+ },
+ "a17d3727f8e1ac9589de8410": {
+  "label": "negative",
+  "reason": "The writer clearly dislikes the movie, as shown by calling it mid and the thumbs-down emoji.",
+  "text": "mid movie tbh 👎"
+ },
+ "a5d0da55c08f5a9cd5871bfb": {
+  "label": "mixed",
+  "reason": "The writer feels relief at finishing finals but also a sense of wistful emptiness or boredom about having nothing to do now.",
+  "text": "Finished my finals but now I have nothing to do 🥲"
+ },
+ "a8f534d5b6dc12c79c378a6c": {
+  "label": "negative",
+  "reason": "A shattered phone is an unwelcome mishap, and the post conveys frustration or distress without any positive feeling.",
+  "text": "My phone screen shattered this morning"
+ },
+ "adb5bd4d9bd03e22df1e27f3": {
+  "label": "negative",
+  "reason": "The writer directly states the day was terrible, clearly expressing a bad feeling with no positive counterpoint.",
+  "text": "Today was a terrible day"
+ },
+ "b2b58fc76913cae7351323f5": {
+  "label": "mixed",
+  "reason": "The writer praises the food as great but criticizes the service as terrible, expressing both positive and negative feelings.",
+  "text": "The food was great but the service was terrible"
+ },
+ "b426e02e9945f31a2d607524": {
+  "label": "negative",
+  "reason": "The writer directly describes the day as terrible, expressing a clear bad feeling.",
+  "text": "Today was a terrible day"
+ },
+ "b4c6e0e1be3bb85f1b2b93f6": {
+  "label": "negative",
+  "reason": "The writer is upset about losing all their data after a laptop crash, with no positive feeling present.",
+  "text": "Bruh my laptop crashed and I lost everything"
+ },
+ "b5a1415907f2f94bcc610221": {
+  "label": "negative",
+  "reason": "The insistent 'I'm fine. Everything's fine.' paired with a smiley reads as a forced or passive-aggressive cover for distress, not genuine contentment.",
+  "text": "I'm fine. Everything's fine. :)"
+ },
+ "b6bcac6915e9d5129205d26e": {
+  "label": "negative",
+  "reason": "The writer is disappointed that nobody came to their party, shown by the sad emoticon.",
+  "text": "Nobody showed up to my party :("
+ },
+ "b76425c5e58284acf1688306": {
+  "label": "neutral",
+  "reason": "The post simply states a schedule change with no clear emotional tone.",
+  "text": "The meeting moved to 3pm"
+ },
+ "b7cab3087ffb1a27d6c816d6": {
+  "label": "negative",
+  "reason": "Two crying emojis clearly convey sadness.",
+  "text": "😢😢"
+ },
+ "bd41479d270f4cb2fe8e65cc": {
+  "label": "mixed",
+  "reason": "The writer feels excitement about moving but also sadness at missing everyone.",
+  "text": "Moving away is exciting but I'm gonna miss everyone"
+ },
+ "bd8699ac354ff1fafc96dc54": {
+  "label": "mixed",
+  "reason": "The writer feels excitement about moving but also sadness about missing everyone, so both good and bad feelings are clearly present.",
+  "text": "Moving away is exciting but I'm gonna miss everyone"
+ },
+ "c40917bcd4c1b8d13ca0c314": {
+  "label": "mixed",
+  "reason": "The writer feels excitement about the trip and stress about packing at the same time.",
+  "text": "Excited for the trip but stressed about packing"
+ },
+ "c617bf42e329520e17892776": {
+  "label": "positive",
+  "reason": "The writer describes having an amazing time with family, clearly conveying good feelings.",
+  "text": "Had an amazing time at the beach with my family"
+ },
+ "c83540bdd597664fbe82be83": {
+  "label": "neutral",
+  "reason": "The post reports a plain fact about the bus being on time without expressing clear good or bad feelings.",
+  "text": "The bus was on time today"
+ },
+ "c92a5a0ab9d9cd051b3064ef": {
+  "label": "negative",
+  "reason": "\"This is fine\" with no context often signals resigned frustration or distress rather than genuine contentment, as in the \"everything's fine\" example.",
+  "text": "This is fine"
+ },
+ "d4efde55e9ca7e24742c98ac": {
+  "label": "negative",
+  "reason": "The writer lost all their data after a laptop crash, which clearly reflects frustration or distress.",
+  "text": "Bruh my laptop crashed and I lost everything"
+ },
+ "daa4f3b8a4a35431ac5810c3": {
+  "label": "neutral",
+  "reason": "The post is flat and repeats 'fine' with a smiley, with no clear good or bad feeling expressed.",
+  "text": "I'm fine. Everything's fine. :)"
+ },
+ "dada5322cc306417f253898e": {
+  "label": "positive",
+  "reason": "The repeated word \"good\" conveys a clearly upbeat, favorable feeling with no negative content.",
+  "text": "good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good good "
+ },
+ "dbbf729fa83c51d097f44390": {
+  "label": "negative",
+  "reason": "The writer states plainly that they are not happy, which signals a bad feeling with no positive counterweight.",
+  "text": "I am not happy about this"
+ },
+ "e2062debb689c3110371fddd": {
+  "label": "positive",
+  "reason": "The writer is looking forward to a restful weekend, which expresses clear anticipation and pleasure.",
+  "text": "Can't wait to sleep for 14 hours this weekend"
+ },
+ "e5b581591efa712f0bb1657b": {
+  "label": "mixed",
+  "reason": "The writer feels both stressed (negative) and proud of themselves (positive) at the same time.",
+  "text": "Lowkey stressed but kind of proud of myself"
+ },
+ "e6b1f9b28b02bc8e6dcce858": {
+  "label": "negative",
+  "reason": "The writer explicitly says they are not happy, which conveys a bad feeling.",
+  "text": "I am not happy about this"
+ },
+ "e91556c98d21f4fed267ba70": {
+  "label": "mixed",
+  "reason": "The writer feels relief at finishing finals but also a wistful, slightly down feeling about having nothing to do.",
+  "text": "Finished my finals but now I have nothing to do 🥲"
+ },
+ "ebe35d8cdfe0a66673a7d5f0": {
+  "label": "positive",
+  "reason": "The writer directly expresses strong fondness for the class with no sarcasm or contrasting negative feeling.",
+  "text": "I love this class so much"
+ },
+ "fc9ca58d2651bd8ac6546d9c": {
+  "label": "neutral",
+  "reason": "The post is a plain statement of plans with no emotional language or tone.",
+  "text": "Going to the store later"
+ },
+ "fcf5b42bf63f1051f4144f3a": {
+  "label": "neutral",
+  "reason": "The post states a plain fact about the bus being on time without expressing clear good or bad feeling.",
+  "text": "The bus was on time today"
+ },
+ "feb12bf78988cb5eae26010d": {
+  "label": "neutral",
+  "reason": "The post simply states a plan to go to the store with no emotional language conveying good or bad feelings.",
+  "text": "Going to the store later"
+ }
+}

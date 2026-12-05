@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.env
 .pytest_cache/
 logs/mood_machine.log

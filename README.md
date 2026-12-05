@@ -39,9 +39,9 @@ flowchart TD
         L[LLM]
     end
 
-    MODELS -- label + confidence from each --> C{Confidence scorer}
-    C -- high --> OUT[Mood label + reasons]
-    C -- low --> H[Human review]
+    MODELS -- label from each --> C{"Vote: LLM + at least one<br/>other model must agree"}
+    C -- agree --> OUT[Mood label + reasons]
+    C -- no agreement --> H[Human review]
     H -- reviewer decides --> FINAL[Final mood label]
 
     T[Testing: evaluation script + automated tests] -. checks .-> C
