@@ -1,0 +1,19 @@
+flowchart TD
+    IN[User post] --> G{Input guardrails}
+    G -- bad input --> REJ[Rejected with reason]
+    G -- ok --> MODELS
+
+    D[(Labeled dataset)] -. training data and examples .-> MODELS
+
+    subgraph MODELS[Three classifiers]
+        R[Rule-based]
+        M[ML model]
+        L[LLM]
+    end
+
+    MODELS -- label + confidence from each --> C{Confidence scorer}
+    C -- high --> OUT[Mood label + reasons]
+    C -- low --> H[Human review]
+    H -- reviewer decides --> FINAL[Final mood label]
+
+    T[Testing: evaluation script + automated tests] -. checks .-> C
