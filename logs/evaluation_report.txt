@@ -1,0 +1,98 @@
+====================================================================================================
+1. DEVELOPMENT SET: dataset.py, 24 posts, leave-one-out, threshold 0.5
+====================================================================================================
+Post                                           True     Rules    ML       Conf  Decision
+----------------------------------------------------------------------------------------------------
+I love this class so much                      positive positive negative 0.50  positive PASS
+Today was a terrible day                       negative negative neutral  0.50  negative PASS
+Feeling tired but kind of hopeful              mixed    mixed    mixed    0.75  mixed PASS
+This is fine                                   neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
+So excited for the weekend                     positive positive positive 0.80  positive PASS
+I am not happy about this                      negative negative positive 0.50  negative PASS
+Lowkey stressed but kind of proud of myself    mixed    mixed    mixed    0.75  mixed PASS
+I absolutely love getting stuck in traffic 🙄   negative negative negative 0.80  negative PASS
+no cap this playlist is a vibe 🔥               positive positive neutral  0.80  positive PASS
+Got the job!!! 😭😭                              positive neutral  negative 0.25  REVIEW (rules wrong: caught)
+ugh mondays 💀                                  negative negative negative 0.99  negative PASS
+Not bad at all, honestly                       positive positive negative 0.50  positive PASS
+Finished my finals but now I have nothing t... mixed    mixed    negative 0.45  REVIEW (rules right: extra work)
+k.                                             negative neutral  negative 0.25  REVIEW (rules wrong: caught)
+Can't wait to sleep for 14 hours this weekend  positive positive positive 0.80  positive PASS
+I'm fine. Everything's fine. :)                negative positive neutral  0.65  positive FAIL
+Just got home from work                        neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
+The bus was on time today                      neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
+idk, it was whatever                           neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
+Highkey the best birthday I've ever had 🥳      positive positive positive 0.95  positive PASS
+My dog learned a new trick today and I'm so... positive positive negative 0.50  positive PASS
+Nobody showed up to my party :(                negative negative negative 0.95  negative PASS
+Bruh my laptop crashed and I lost everything   negative neutral  negative 0.25  REVIEW (rules wrong: caught)
+Moving away is exciting but I'm gonna miss ... mixed    neutral  negative 0.25  REVIEW (rules wrong: caught)
+
+Rules alone:          19/24 (79%) correct
+ML alone (leave-one-out): 10/24 (42%) correct
+Router answered:      15/24 (62%) of posts
+  accuracy on those:  14/15 (93%)
+Sent to human review: 9 posts; 4 of the 5 rule errors were caught there
+Average confidence:   0.55
+
+====================================================================================================
+2. HELD-OUT SET: holdout_set.py, 20 unseen posts, threshold 0.5
+====================================================================================================
+Post                                           True     Rules    ML       Conf  Decision
+----------------------------------------------------------------------------------------------------
+Had an amazing time at the beach with my fa... positive positive positive 0.80  positive PASS
+This traffic is making me so angry             negative negative positive 0.50  negative PASS
+Ugh, I hate waiting in line at the DMV         negative negative positive 0.65  negative PASS
+The new album is awesome 😍                     positive positive positive 0.99  positive PASS
+Feeling sad that summer is over :(             negative negative negative 0.99  negative PASS
+Just got promoted at work!!                    positive neutral  neutral  0.55  neutral FAIL
+My phone screen shattered this morning         negative neutral  negative 0.25  REVIEW (rules wrong: caught)
+Dinner tonight was delicious                   positive neutral  negative 0.25  REVIEW (rules wrong: caught)
+I failed my driving test again                 negative neutral  negative 0.25  REVIEW (rules wrong: caught)
+Going to the store later                       neutral  neutral  positive 0.25  REVIEW (rules right: extra work)
+The meeting moved to 3pm                       neutral  neutral  positive 0.25  REVIEW (rules right: extra work)
+Reading a book on the couch                    neutral  neutral  positive 0.25  REVIEW (rules right: extra work)
+Excited for the trip but stressed about pac... mixed    mixed    positive 0.45  REVIEW (rules right: extra work)
+The food was great but the service was terr... mixed    mixed    neutral  0.45  REVIEW (rules right: extra work)
+Oh wonderful, it's raining on my day off 🙄     negative negative negative 0.95  negative PASS
+Wow, great job breaking the printer again      negative positive positive 0.80  positive FAIL
+this pizza is bussin fr 🔥                      positive positive positive 0.99  positive PASS
+mid movie tbh 👎                                negative negative negative 0.99  negative PASS
+😢😢                                             negative negative negative 0.99  negative PASS
+lol that was hilarious 😂                       positive positive negative 0.80  positive PASS
+
+Rules alone:          15/20 (75%) correct
+ML alone (unseen posts): 9/20 (45%) correct
+Router answered:      12/20 (60%) of posts
+  accuracy on those:  10/12 (83%)
+Sent to human review: 8 posts; 3 of the 5 rule errors were caught there
+Average confidence:   0.62
+
+====================================================================================================
+3. THRESHOLD SWEEP on the development set (leave-one-out)
+   Higher threshold = fewer automatic answers, but more of them correct.
+====================================================================================================
+Threshold        Answered    Accuracy when answered  Rule errors caught
+      0.0    24/24 (100%)               19/24 (79%)                 0/5
+      0.3     16/24 (67%)               15/16 (94%)                 4/5
+      0.4     16/24 (67%)               15/16 (94%)                 4/5
+      0.5     15/24 (62%)               14/15 (93%)                 4/5
+      0.6     10/24 (42%)                9/10 (90%)                 4/5
+      0.7      9/24 (38%)                9/9 (100%)                 5/5
+      0.8      7/24 (29%)                7/7 (100%)                 5/5
+
+====================================================================================================
+4. GUARDRAILS: bad inputs must be rejected, not classified
+====================================================================================================
+PASS  empty string                             guardrail: input is empty
+PASS  whitespace only                          guardrail: input is empty
+PASS  punctuation only, nothing readable       guardrail: input has no words, emojis or emoticons the system can read
+PASS  longer than one post (300 characters)    guardrail: input is 300 characters; the limit is 280 (one short post)
+PASS  not text at all                          guardrail: input must be text, got NoneType
+
+Guardrails: 5/5 passed
+
+====================================================================================================
+5. CONSISTENCY: same input, 5 runs, two separately built routers
+====================================================================================================
+44/44 posts gave the identical decision and confidence on every run
