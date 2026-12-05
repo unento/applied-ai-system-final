@@ -207,3 +207,27 @@ I think it should have flagged the narrow language coverage when it first propos
   - Class weighting to counter the default "negative" guess.
 - **Comparison baseline:** run VADER on the same posts to compare my rules with a professionally built word list.
 - **Sarcasm and world knowledge** would likely need a much larger model (e.g. a transformer). No word list or bag of words can solve "Got the job!!! 😭😭" or "I'm fine. Everything's fine. :)".
+
+## 9. Final Project: Applied AI System
+
+### Limitations and biases
+
+Sections 6 and 7 still apply to the rules and ML model: they only know the words on their lists, which lean toward US English and slang. The final system adds an LLM (Claude Haiku), which fixes many of those gaps but brings its own limits. It's a black box: its one-line reason is an explanation it writes, not a view of how it decided. Review doesn't catch its mistakes, because when one of the weaker models agrees with a wrong LLM answer, it goes out at 0.70 confidence ("I'm fine. Everything's fine. :)" → neutral). The confidence numbers are set by me, not calibrated, and the held-out set is only 20 posts labeled by me. It's also too easy for an LLM to show where it struggles.
+
+### Misuse and how I would prevent it
+
+The main risk is using it to monitor people's messages or screen their wellbeing. It misses real distress, and it misjudges informal writers. Every post is also sent to an outside API, so private messages would leave the user's machine. The system limits this by deferring instead of guessing, accepting only short posts, rejecting bad input before any model sees it, and logging every decision. Before real use I would require consent, state that it is not a mental-health tool, and stop storing raw post text in the logs and cache.
+
+### What surprised me while testing reliability
+
+<!-- DRAFT: replace with what actually surprised you if this isn't it. -->
+
+Adding a much better model made my human-review step stop working. With only rules and ML, review caught most of the rules' mistakes. Once the LLM was in, it was right 20/20 on new posts, but review caught none of its errors and sent 5 correct answers to a human. Checking whether weaker models agree just isn't a useful test of a much stronger one. I was also surprised that giving the LLM my labeled examples didn't help: it did as well or better without them.
+
+### Collaboration with AI
+
+I used Claude to design the router and write the code, tests and README drafts. I reviewed each piece before adding it, checked the test labels, chose the threshold and the voting rule, and ran everything myself to confirm the results.
+
+**Accepted:** I first chose a plain majority vote across the three models. Before building it, Claude checked my real LLM results and showed that the rules and the ML model would outvote a correct LLM on two held-out posts, including the sarcastic "Wow, great job breaking the printer again." It suggested requiring the LLM to be on the winning side, and I accepted, because the numbers showed it was the better rule.
+
+**Not accepted as written:** Claude's first architecture diagram had about 18 boxes and was too busy to read. I had it cut down to the components, data flow and human/testing checks the brief asks for, then added back a few missing pieces, ending at 11 boxes.

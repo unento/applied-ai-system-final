@@ -1,5 +1,8 @@
 """
 Automated tests for the Mood Machine. Run with:  pytest
+
+Most tests build the router with use_llm=False so they never call the API.
+The LLM vote is tested with a fake LLM, so pytest needs no key or internet.
 """
 
 import pytest
@@ -10,7 +13,7 @@ from mood_router import MoodRouter, REVIEW_LABEL, REJECTED_LABEL
 
 @pytest.fixture(scope="module")
 def router():
-    return MoodRouter(log=False)
+    return MoodRouter(log=False, use_llm=False)
 
 
 # --- rule-based model ------------------------------------------------
@@ -62,7 +65,7 @@ def test_disagreement_sends_post_to_review(router):
 
 
 def test_threshold_zero_never_defers():
-    always_answer = MoodRouter(threshold=0.0, log=False)
+    always_answer = MoodRouter(threshold=0.0, log=False, use_llm=False)
     assert always_answer.analyze("My phone screen shattered this morning").label != REVIEW_LABEL
 
 
@@ -89,9 +92,66 @@ def test_decisions_are_logged(tmp_path, monkeypatch):
     logger.setLevel(logging.INFO)
     monkeypatch.setattr(mood_router, "get_logger", lambda: logger)
 
-    MoodRouter().analyze("So excited for the weekend")
-    MoodRouter().analyze("")
+    MoodRouter(use_llm=False).analyze("So excited for the weekend")
+    MoodRouter(use_llm=False).analyze("")
     handler.flush()
     text = (tmp_path / "test.log").read_text(encoding="utf-8")
     assert '"label": "positive"' in text
     assert '"label": "rejected"' in text
+
+
+# --- three-model vote (fake LLM, no API calls) ----------------------------
+
+class FakeLLM:
+    """Stands in for LLMClassifier: returns a fixed label, or None for 'no answer'."""
+
+    def __init__(self, label, failure="api_error"):
+        self.label = label
+        self.last_failure = None if label else failure
+
+    def classify(self, text):
+        return (self.label, "fake reason") if self.label else None
+
+
+def test_all_three_agree_gives_high_confidence():
+    # rules: negative, ML: negative (it's a training post)
+    result = MoodRouter(log=False, llm=FakeLLM("negative")).analyze("ugh mondays 💀")
+    assert result.label == "negative"
+    assert result.confidence == 0.90
+
+
+def test_llm_plus_one_model_answers():
+    # rules: neutral (no known words), ML: negative, LLM: negative
+    result = MoodRouter(log=False, llm=FakeLLM("negative")).analyze("I failed my driving test again")
+    assert result.rule_label != result.llm_label == result.ml_label
+    assert result.label == "negative"
+    assert result.confidence == 0.70
+
+
+def test_weaker_models_cannot_outvote_the_llm():
+    # rules and ML both say positive; the LLM alone says negative -> review, not "positive"
+    result = MoodRouter(log=False, llm=FakeLLM("negative")).analyze("Wow, great job breaking the printer again")
+    assert result.rule_label == result.ml_label == "positive"
+    assert result.label == REVIEW_LABEL
+    assert result.confidence == 0.40
+    assert result.suggested_label == "negative"   # reviewer sees the LLM's label
+
+
+def test_llm_with_no_answer_falls_back_to_two_models():
+    fallback = MoodRouter(log=False, llm=FakeLLM(None)).analyze("I failed my driving test again")
+    two_model = MoodRouter(log=False, use_llm=False).analyze("I failed my driving test again")
+    assert fallback.llm_label is None
+    assert (fallback.label, fallback.confidence) == (two_model.label, two_model.confidence)
+    assert any("no answer" in r for r in fallback.reasons)
+
+
+def test_rejected_input_never_reaches_the_llm():
+    class CountingLLM(FakeLLM):
+        calls = 0
+
+        def classify(self, text):
+            CountingLLM.calls += 1
+            return super().classify(text)
+
+    MoodRouter(log=False, llm=CountingLLM("positive")).analyze("")
+    assert CountingLLM.calls == 0

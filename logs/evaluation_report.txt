@@ -1,89 +1,110 @@
-====================================================================================================
+LLM model: claude-haiku-5-5  (answers cached in logs/llm_cache.json)
+
+========================================================================================================
 1. DEVELOPMENT SET: dataset.py, 24 posts, leave-one-out, threshold 0.5
-====================================================================================================
-Post                                           True     Rules    ML       Conf  Decision
-----------------------------------------------------------------------------------------------------
-I love this class so much                      positive positive negative 0.50  positive PASS
-Today was a terrible day                       negative negative neutral  0.50  negative PASS
-Feeling tired but kind of hopeful              mixed    mixed    mixed    0.75  mixed PASS
-This is fine                                   neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
-So excited for the weekend                     positive positive positive 0.80  positive PASS
-I am not happy about this                      negative negative positive 0.50  negative PASS
-Lowkey stressed but kind of proud of myself    mixed    mixed    mixed    0.75  mixed PASS
-I absolutely love getting stuck in traffic 🙄   negative negative negative 0.80  negative PASS
-no cap this playlist is a vibe 🔥               positive positive neutral  0.80  positive PASS
-Got the job!!! 😭😭                              positive neutral  negative 0.25  REVIEW (rules wrong: caught)
-ugh mondays 💀                                  negative negative negative 0.99  negative PASS
-Not bad at all, honestly                       positive positive negative 0.50  positive PASS
-Finished my finals but now I have nothing t... mixed    mixed    negative 0.45  REVIEW (rules right: extra work)
-k.                                             negative neutral  negative 0.25  REVIEW (rules wrong: caught)
-Can't wait to sleep for 14 hours this weekend  positive positive positive 0.80  positive PASS
-I'm fine. Everything's fine. :)                negative positive neutral  0.65  positive FAIL
-Just got home from work                        neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
-The bus was on time today                      neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
-idk, it was whatever                           neutral  neutral  negative 0.25  REVIEW (rules right: extra work)
-Highkey the best birthday I've ever had 🥳      positive positive positive 0.95  positive PASS
-My dog learned a new trick today and I'm so... positive positive negative 0.50  positive PASS
-Nobody showed up to my party :(                negative negative negative 0.95  negative PASS
-Bruh my laptop crashed and I lost everything   negative neutral  negative 0.25  REVIEW (rules wrong: caught)
-Moving away is exciting but I'm gonna miss ... mixed    neutral  negative 0.25  REVIEW (rules wrong: caught)
+========================================================================================================
+Post                                         True     Rules    ML       LLM      Conf  Decision
+--------------------------------------------------------------------------------------------------------
+I love this class so much                    positive positive negative positive 0.70  positive PASS
+Today was a terrible day                     negative negative neutral  negative 0.70  negative PASS
+Feeling tired but kind of hopeful            mixed    mixed    mixed    mixed    0.90  mixed PASS
+This is fine                                 neutral  neutral  negative negative 0.70  negative FAIL
+So excited for the weekend                   positive positive positive positive 0.90  positive PASS
+I am not happy about this                    negative negative positive negative 0.70  negative PASS
+Lowkey stressed but kind of proud of myself  mixed    mixed    mixed    mixed    0.90  mixed PASS
+I absolutely love getting stuck in traffic 🙄 negative negative negative negative 0.90  negative PASS
+no cap this playlist is a vibe 🔥             positive positive neutral  positive 0.70  positive PASS
+Got the job!!! 😭😭                            positive neutral  negative positive 0.40  REVIEW (was right: extra work)
+ugh mondays 💀                                negative negative negative negative 0.90  negative PASS
+Not bad at all, honestly                     positive positive negative positive 0.70  positive PASS
+Finished my finals but now I have nothing... mixed    mixed    negative mixed    0.70  mixed PASS
+k.                                           negative neutral  negative neutral  0.70  neutral FAIL
+Can't wait to sleep for 14 hours this wee... positive positive positive positive 0.90  positive PASS
+I'm fine. Everything's fine. :)              negative positive neutral  neutral  0.70  neutral FAIL
+Just got home from work                      neutral  neutral  negative neutral  0.70  neutral PASS
+The bus was on time today                    neutral  neutral  negative neutral  0.70  neutral PASS
+idk, it was whatever                         neutral  neutral  negative neutral  0.70  neutral PASS
+Highkey the best birthday I've ever had 🥳    positive positive positive positive 0.90  positive PASS
+My dog learned a new trick today and I'm ... positive positive negative positive 0.70  positive PASS
+Nobody showed up to my party :(              negative negative negative negative 0.90  negative PASS
+Bruh my laptop crashed and I lost everything negative neutral  negative negative 0.70  negative PASS
+Moving away is exciting but I'm gonna mis... mixed    neutral  negative mixed    0.40  REVIEW (was right: extra work)
 
 Rules alone:          19/24 (79%) correct
-ML alone (leave-one-out): 10/24 (42%) correct
-Router answered:      15/24 (62%) of posts
-  accuracy on those:  14/15 (93%)
-Sent to human review: 9 posts; 4 of the 5 rule errors were caught there
-Average confidence:   0.55
+ML alone:             10/24 (42%) correct
+LLM alone:            21/24 (88%) correct
+Router answered:      22/24 (92%) of posts
+  accuracy on those:  19/22 (86%)
+Sent to human review: 2 posts; 0 of the 3 would-be mistakes were caught there
+Average confidence:   0.74
 
-====================================================================================================
+========================================================================================================
 2. HELD-OUT SET: holdout_set.py, 20 unseen posts, threshold 0.5
-====================================================================================================
-Post                                           True     Rules    ML       Conf  Decision
-----------------------------------------------------------------------------------------------------
-Had an amazing time at the beach with my fa... positive positive positive 0.80  positive PASS
-This traffic is making me so angry             negative negative positive 0.50  negative PASS
-Ugh, I hate waiting in line at the DMV         negative negative positive 0.65  negative PASS
-The new album is awesome 😍                     positive positive positive 0.99  positive PASS
-Feeling sad that summer is over :(             negative negative negative 0.99  negative PASS
-Just got promoted at work!!                    positive neutral  neutral  0.55  neutral FAIL
-My phone screen shattered this morning         negative neutral  negative 0.25  REVIEW (rules wrong: caught)
-Dinner tonight was delicious                   positive neutral  negative 0.25  REVIEW (rules wrong: caught)
-I failed my driving test again                 negative neutral  negative 0.25  REVIEW (rules wrong: caught)
-Going to the store later                       neutral  neutral  positive 0.25  REVIEW (rules right: extra work)
-The meeting moved to 3pm                       neutral  neutral  positive 0.25  REVIEW (rules right: extra work)
-Reading a book on the couch                    neutral  neutral  positive 0.25  REVIEW (rules right: extra work)
-Excited for the trip but stressed about pac... mixed    mixed    positive 0.45  REVIEW (rules right: extra work)
-The food was great but the service was terr... mixed    mixed    neutral  0.45  REVIEW (rules right: extra work)
-Oh wonderful, it's raining on my day off 🙄     negative negative negative 0.95  negative PASS
-Wow, great job breaking the printer again      negative positive positive 0.80  positive FAIL
-this pizza is bussin fr 🔥                      positive positive positive 0.99  positive PASS
-mid movie tbh 👎                                negative negative negative 0.99  negative PASS
-😢😢                                             negative negative negative 0.99  negative PASS
-lol that was hilarious 😂                       positive positive negative 0.80  positive PASS
+========================================================================================================
+Post                                         True     Rules    ML       LLM      Conf  Decision
+--------------------------------------------------------------------------------------------------------
+Had an amazing time at the beach with my ... positive positive positive positive 0.90  positive PASS
+This traffic is making me so angry           negative negative positive negative 0.70  negative PASS
+Ugh, I hate waiting in line at the DMV       negative negative positive negative 0.70  negative PASS
+The new album is awesome 😍                   positive positive positive positive 0.90  positive PASS
+Feeling sad that summer is over :(           negative negative negative negative 0.90  negative PASS
+Just got promoted at work!!                  positive neutral  neutral  positive 0.40  REVIEW (was right: extra work)
+My phone screen shattered this morning       negative neutral  negative negative 0.70  negative PASS
+Dinner tonight was delicious                 positive neutral  negative positive 0.40  REVIEW (was right: extra work)
+I failed my driving test again               negative neutral  negative negative 0.70  negative PASS
+Going to the store later                     neutral  neutral  positive neutral  0.70  neutral PASS
+The meeting moved to 3pm                     neutral  neutral  positive neutral  0.70  neutral PASS
+Reading a book on the couch                  neutral  neutral  positive neutral  0.70  neutral PASS
+Excited for the trip but stressed about p... mixed    mixed    positive mixed    0.70  mixed PASS
+The food was great but the service was te... mixed    mixed    neutral  mixed    0.70  mixed PASS
+Oh wonderful, it's raining on my day off 🙄   negative negative negative negative 0.90  negative PASS
+Wow, great job breaking the printer again    negative positive positive negative 0.40  REVIEW (was right: extra work)
+this pizza is bussin fr 🔥                    positive positive positive positive 0.90  positive PASS
+mid movie tbh 👎                              negative negative negative negative 0.90  negative PASS
+😢😢                                           negative negative negative negative 0.90  negative PASS
+lol that was hilarious 😂                     positive positive negative positive 0.70  positive PASS
 
 Rules alone:          15/20 (75%) correct
-ML alone (unseen posts): 9/20 (45%) correct
-Router answered:      12/20 (60%) of posts
-  accuracy on those:  10/12 (83%)
-Sent to human review: 8 posts; 3 of the 5 rule errors were caught there
-Average confidence:   0.62
+ML alone:             9/20 (45%) correct
+LLM alone:            20/20 (100%) correct
+Router answered:      17/20 (85%) of posts
+  accuracy on those:  17/17 (100%)
+Sent to human review: 3 posts; 0 of the 0 would-be mistakes were caught there
+Average confidence:   0.72
 
-====================================================================================================
-3. THRESHOLD SWEEP on the development set (leave-one-out)
+========================================================================================================
+3. TWO-MODEL ROUTER (rules + ML) vs THREE-MODEL ROUTER (+ LLM)
+========================================================================================================
+Set          Router               Answered   Right when answered   Mistakes caught
+development  two-model         15/24 (62%)           14/15 (93%)               4/5
+development  three-model       22/24 (92%)           19/22 (86%)               0/3
+held-out     two-model         12/20 (60%)           10/12 (83%)               3/5
+held-out     three-model       17/20 (85%)          17/17 (100%)               0/0
+
+========================================================================================================
+4. LLM PROMPT: few-shot (24 labeled examples) vs zero-shot (instructions only)
+   Does showing the model labeled examples change its answers?
+========================================================================================================
+development  few-shot   21/24 (88%) correct
+development  zero-shot  22/24 (92%) correct
+   differs: "I'm fine. Everything's fine. :)"  true=negative  few-shot=neutral  zero-shot=negative
+held-out     few-shot   20/20 (100%) correct
+held-out     zero-shot  20/20 (100%) correct
+
+========================================================================================================
+5. THRESHOLD SWEEP on the development set (leave-one-out)
    Higher threshold = fewer automatic answers, but more of them correct.
-====================================================================================================
-Threshold        Answered    Accuracy when answered  Rule errors caught
-      0.0    24/24 (100%)               19/24 (79%)                 0/5
-      0.3     16/24 (67%)               15/16 (94%)                 4/5
-      0.4     16/24 (67%)               15/16 (94%)                 4/5
-      0.5     15/24 (62%)               14/15 (93%)                 4/5
-      0.6     10/24 (42%)                9/10 (90%)                 4/5
-      0.7      9/24 (38%)                9/9 (100%)                 5/5
-      0.8      7/24 (29%)                7/7 (100%)                 5/5
+========================================================================================================
+Threshold        Answered    Accuracy when answered   Mistakes caught
+     0.00    24/24 (100%)               21/24 (88%)               0/3
+     0.30    24/24 (100%)               21/24 (88%)               0/3
+     0.50     22/24 (92%)               19/22 (86%)               0/3
+     0.75      8/24 (33%)                8/8 (100%)               3/3
+     0.95       0/24 (0%)                       0/0               3/3
 
-====================================================================================================
-4. GUARDRAILS: bad inputs must be rejected, not classified
-====================================================================================================
+========================================================================================================
+6. GUARDRAILS: bad inputs must be rejected, not classified
+========================================================================================================
 PASS  empty string                             guardrail: input is empty
 PASS  whitespace only                          guardrail: input is empty
 PASS  punctuation only, nothing readable       guardrail: input has no words, emojis or emoticons the system can read
@@ -92,7 +113,7 @@ PASS  not text at all                          guardrail: input must be text, go
 
 Guardrails: 5/5 passed
 
-====================================================================================================
-5. CONSISTENCY: same input, 5 runs, two separately built routers
-====================================================================================================
+========================================================================================================
+7. CONSISTENCY: same input, 5 runs, two separately built routers
+========================================================================================================
 44/44 posts gave the identical decision and confidence on every run
